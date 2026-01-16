@@ -1,7 +1,7 @@
 # 메디픽(개인 프로젝트)
 
 ## 1) 개요
-메디픽은 의료 견적/상담/추천을 위한 데모 서비스입니다. 
+메디픽은 의료 견적/상담/추천을 위한 데모 서비스입니다. 디벨롭 진행중입니다.
 
 ## 2) 기술 스택
 - 프론트엔드: Next.js (App Router), React, TypeScript
@@ -51,5 +51,6 @@
 - Review
 - PasswordResetToken
 
-
+## 7) 짧은 소개 영상
+![medipik](https://github.com/user-attachments/assets/66386a9d-c843-420a-94d7-cc8699b05fbe)
 
