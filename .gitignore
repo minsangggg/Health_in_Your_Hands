@@ -1,0 +1,30 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Python / Django
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Env / Secrets
+.env
+.env.*
+*.env
+
+# Logs / build artifacts
+*.log
+dist/
+build/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+*.jpg
+*.png
+

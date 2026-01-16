@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv
+build
+dist
+.env
+*.sqlite3

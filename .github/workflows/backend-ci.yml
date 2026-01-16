@@ -1,0 +1,54 @@
+name: Backend CI
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: health_senior
+          POSTGRES_USER: health_user
+          POSTGRES_PASSWORD: health_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U health_user -d health_senior"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DEBUG: "0"
+      SECRET_KEY: "ci-secret"
+      ALLOWED_HOSTS: "localhost,127.0.0.1"
+      DB_NAME: "health_senior"
+      DB_USER: "health_user"
+      DB_PASSWORD: "health_pass"
+      DB_HOST: "127.0.0.1"
+      DB_PORT: "5432"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - name: Django checks
+        working-directory: backend
+        run: |
+          python manage.py check
+          python manage.py migrate --noinput
